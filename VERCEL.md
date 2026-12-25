@@ -1,6 +1,6 @@
 # Deploy Twiggy Genie from Windows
 
-This package is based on GitHub commit 27cb9cc0745c97899871f947a72b3d1b2ad6caed. Deploy the **updated** source. The existing GitHub commit alone still expects a local writable SQLite file.
+Use PostgreSQL for persistent storage on Vercel. SQLite is available for local development.
 
 ## 1. Prepare a database
 
@@ -8,7 +8,7 @@ Create a Supabase project and save its database password privately. In **Connect
 
 Choose one setup route.
 
-- **Empty start, easiest.** Paste the entire contents of migrations/001_twiggy.sql into the Supabase SQL Editor and run once. Use the default project database owner for setup and the matching pooler role for the app. No catalogue upload is required.
+- **Empty start, easiest.** Paste the entire contents of migrations/001_twiggy.sql into the Supabase SQL Editor and run once. Use the default project database owner for setup. No catalogue upload is required.
 - **Existing local accounts.** Stop the local server. Back up your SQLite file, use a fresh Supabase project and follow the PowerShell steps below. The script creates the schema and copies users, hashed sessions, carts, orders, chat history and group data. Checkout approvals expire during migration. It refuses to merge into a populated users table. Only move data you are authorized to transfer.
 
 Open PowerShell in the extracted directory containing requirements.txt and vercel.json. Create a local .env from .env.example if you do not already have one. Set DATABASE_URL there with the transaction pooler URI. Use the same local file for your chosen AI provider credentials. Keep .env out of Git.
@@ -23,9 +23,11 @@ py -3.12 -m venv .venv
 
 For an empty schema you can run scripts/migrate.py without --sqlite instead of using the SQL Editor. If you already ran the SQL in Supabase, skip that step. Each server instance reads 120 restaurants and 3,000 dishes from the bundled JSON on startup. CSV files remain in the source for reference.
 
-## 2. Update your repository
+## 2. Configure a dedicated app login
 
-Copy the contents of the extracted project into a local checkout on a new branch. Preserve your existing .git and local .env. Check git status, including hidden configuration files. Commit the updated code, review the branch, then merge into the deployment branch when ready. Do not commit .env, .venv, .vercel, local databases or credentials. The ZIP includes the project at its root.
+After installing the schema as the owner, run [002_scoped.sql](migrations/002_scoped.sql) once as the administrator on a fresh installation. It enables row-level security and creates the restricted role `twiggy_web`. On Supabase also run `REVOKE ALL ON SCHEMA twiggy FROM anon, authenticated;` and keep the schema private.
+
+In an administrator psql session, use `\password twiggy_web` to set a unique random password privately. Then run `ALTER ROLE twiggy_web LOGIN;`. Use the pooler username `twiggy_web.<project-ref>` and the URL-encoded app password in the runtime DATABASE_URL. Remove the owner URL from the local environment after setup. Never commit credentials.
 
 ## 3. Import on Vercel
 
@@ -75,7 +77,7 @@ Review the actual provider counts and fallback count before reporting AI results
 
 ## What was verified
 
-The updated application ran locally with Python 3.12 and PostgreSQL 16 as well as SQLite. No hosted Supabase or Vercel account was modified. Public routing, TLS, provider credentials and hosted latency remain to be verified after deployment.
+The updated application ran locally with Python 3.12 and PostgreSQL 16 as well as SQLite. The Vercel demo uses Supabase PostgreSQL. A live MCP smoke test and a Gemini cart preview succeeded. The recorded benchmarks are separate runs.
 
 References
 

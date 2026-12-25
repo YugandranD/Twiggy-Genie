@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+[Live demo](https://twiggy-genie-gamma-taupe.vercel.app) · [MCP endpoint](https://twiggy-genie-gamma-taupe.vercel.app/mcp) (bearer token required)
+
 An AI-powered Indian food-ordering assistant and authenticated Streamable HTTP MCP server built on FastAPI, FastMCP, Google Gemini (`google-genai`), and Groq (`groq`). Backed by all **120 restaurants** and **3,000 dishes** from the unmodified six-city dataset (Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune).
 
 **Deploy on Vercel** · Follow [VERCEL.md](VERCEL.md) to set up Supabase, migrate local data and verify the hosted MCP endpoint.
@@ -41,6 +43,8 @@ ENABLE_FALLBACK=true
 - **Fallback:** Deterministic multilingual rule-based parser used when `ENABLE_FALLBACK=true` and no LLM provider is available. The top status pill and each chat message honestly display the active engine and fallback reason.
 
 ## Connecting an External MCP Client (Cursor / MCP Inspector)
+
+For the live demo, replace `http://127.0.0.1:8000` in both steps with `https://twiggy-genie-gamma-taupe.vercel.app`.
 
 1. Start the server and obtain an isolated bearer token via the exact eval endpoint:
 
@@ -90,7 +94,7 @@ curl -X POST http://127.0.0.1:8000/api/eval/token \
 ## Verification & Evaluation
 
 ```powershell
-# 1. Automated test suite (25 tests)
+# 1. Automated test suite (26 tests)
 .venv\Scripts\python.exe -m unittest discover -s tests
 
 # 2. Live MCP Streamable HTTP SDK client test (server must be running)
@@ -104,7 +108,7 @@ See **[EVALUATION.md](EVALUATION.md)** for full measured results, token/cost tra
 
 | Metric (Measured) | Result |
 |---|---:|
-| Automated tests (`unittest`) | **25/25 passed** |
+| Automated tests (`unittest`) | **26/26 passed** |
 | Official MCP SDK Streamable HTTP smoke test | **PASS (8/8 required tools)** |
 | 40-intent benchmark (Fallback mode) | **35/40 (87.5%), 0 violations, 50.54 ms avg** |
 | 40-intent benchmark (Live LLM mode) | **13/40 strict (32.5%), 0 violations, 1.82 avg tool calls, \$0.0262 total** — see [EVALUATION.md](EVALUATION.md) for breakdown |
