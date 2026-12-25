@@ -5,5 +5,8 @@
       "maxDuration": 120,
       "includeFiles": "{data/*.json,web/**}"
     }
-  }
+  },
+  "regions": [
+    "bom1"
+  ]
 }
