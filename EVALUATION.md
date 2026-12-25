@@ -1,5 +1,13 @@
 # Evaluation Report
 
+## PostgreSQL deployment preparation
+
+26 tests passed on each database backend, including a new regression for failover after a cart write. The SDK client completed all eight required tools over local Streamable HTTP. The new [PostgreSQL fallback run](evals/results_postgres.json) completed 35/40 tasks with 0 detected violations, 3.50 mean tool calls and 26.89 ms mean local chat time with WORD_DELAY=0. All 40 used the deterministic parser. There were no paid API calls in this run. These figures exclude hosted network latency.
+
+## Historical results from the original GitHub upload
+
+The following results and model availability notes were supplied with the original code. Live credentials were unavailable for an independent rerun of the upgraded package.
+
 All results below were measured directly by running [evals/run.py](evals/run.py) against live HTTP servers using the **unmodified** 40-intent benchmark in [data/intents.json](data/intents.json), 120 restaurants, and 3,000 dishes.
 
 ## Measured Summary (Strict Black-Box Scorer)

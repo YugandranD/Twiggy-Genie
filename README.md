@@ -2,7 +2,9 @@
 
 An AI-powered Indian food-ordering assistant and authenticated Streamable HTTP MCP server built on FastAPI, FastMCP, Google Gemini (`google-genai`), and Groq (`groq`). Backed by all **120 restaurants** and **3,000 dishes** from the unmodified six-city dataset (Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune).
 
-> Orders are simulated locally with SQLite persistence. No real payment or external delivery service is connected.
+**Deploy on Vercel** · Follow [VERCEL.md](VERCEL.md) to set up Supabase, migrate local data and verify the hosted MCP endpoint.
+
+> Orders are simulated. PostgreSQL is selected by DATABASE_URL and SQLite remains available locally. No real payment or external delivery service is connected.
 
 ## Quick Start
 

@@ -1,0 +1,11 @@
+.env*
+.git/
+.venv/
+*.db*
+*.sqlite*
+**/__pycache__/
+.ruff_cache/
+tests/
+evals/
+scripts/
+migrations/
