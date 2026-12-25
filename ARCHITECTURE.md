@@ -16,7 +16,7 @@ flowchart TD
   F -->|mcp.call_tool| T
   H -->|REST or /mcp| T
   T --> R[Read-Only Catalogue<br/>120 restaurants, 3,000 dishes<br/>descriptions stripped]
-  T --> S[(SQLite WAL/BEGIN IMMEDIATE)]
+  T --> S[(PostgreSQL or local SQLite)]
   H -->|Auth, Profiles, Messages, Groups| S
 ```
 
@@ -70,7 +70,7 @@ Critical guardrails are enforced in backend code (`app/guardrails.py` + `app/com
 
 ### 5. Modular Folder Map
 - `app/config.py` — Safe `.env` loading, runtime settings, model pricing table
-- `app/store.py` — SQLite schema, auth (scrypt + hashed bearer tokens), profiles, messages, group orders
+- `app/store.py` — database selection, SQLite schema, auth (scrypt + hashed bearer tokens), profiles, messages, group orders
 - `app/guardrails.py` — Injection screening, confirmation classifier, tool-arg sanitization, secret redaction
 - `app/commerce.py` — Catalogue index, ETA math, safety rules, FastMCP tool registry
 - `app/providers/` — Official `google-genai` & `groq` SDK adapters + failover factory
@@ -80,3 +80,12 @@ Critical guardrails are enforced in backend code (`app/guardrails.py` + `app/com
 - `web/` — Production-style food delivery UI (`index.html`, `style.css`, `app.js`, local optimized food category images in `web/assets/`)
 - `evals/` — Black-box 40-intent evaluation runner & measured JSON results
 - `tests/` — Unit, integration, guardrail, mocked-LLM failover, and official Streamable HTTP MCP client tests
+
+
+## Vercel deployment
+
+The app uses one shared set of parameterized SQL statements. The PostgreSQL adapter binds values with psycopg, quotes the legacy user column, selects the private twiggy schema per transaction and disables automatic prepared statements for Supabase transaction pooling. Each runtime instance uses zero to three connections. Vercel startup fails if DATABASE_URL is absent. Run the SQL migration separately from request handling.
+
+PostgreSQL transaction advisory locks serialize cart and checkout access for a user across instances. Group edits also lock the group code. Chat acquires a short-lived database lease so simultaneous turns cannot race across instances. The lease expires after 180 seconds if an instance disappears. No open transaction is retained during model inference. AI provider failover stops after a successful cart write or cancellation to avoid repeating a mutation.
+
+Order state still derives from stored timestamps. Order SSE responses close after about 42 seconds and the browser reconnects until a terminal status. Chat generation has a 100-second deadline inside the configured 120-second function duration. Interrupted chat requests are never automatically resubmitted.

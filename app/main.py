@@ -33,8 +33,11 @@ _cfg = get_settings()
 @asynccontextmanager
 async def lifespan(app):
     st.init()
-    async with mcp.session_manager.run():
-        yield
+    try:
+        async with mcp.session_manager.run():
+            yield
+    finally:
+        st.postgres.close()
 
 
 app = FastAPI(title="Twiggy Commerce", lifespan=lifespan)
@@ -62,7 +65,7 @@ async def auth(request: Request, call_next):
         and not is_group_public
     ):
         raw = request.headers.get("authorization", "")
-        user = st.identify(raw[7:]) if raw.lower().startswith("bearer ") else None
+        user = await asyncio.to_thread(st.identify,raw[7:]) if raw.lower().startswith("bearer ") else None
         if not user:
             return JSONResponse(
                 {"detail": "Sign in again"}, 401, headers={"WWW-Authenticate": "Bearer"}
@@ -92,7 +95,13 @@ async def auth(request: Request, call_next):
 
 @app.get("/api/health")
 def health():
+    try:
+        with st.db() as c:
+            c.execute("SELECT 1 FROM users LIMIT 0")
+    except Exception:
+        raise HTTPException(503,"Database unavailable")
     return {
+        "storage":"postgresql" if os.getenv("DATABASE_URL") else "sqlite",
         "ok": True,
         "restaurants": len(restaurants),
         "dishes": len(dishes),
@@ -127,6 +136,8 @@ def login(body: st.Login):
 @app.post("/api/logout")
 def logout(request: Request):
     with st.db() as c:
+        if isinstance(c,st.postgres.Statements):
+            c.execute("SELECT set_config('twiggy.token',?,true)",(st.digest(request.headers["authorization"][7:]),))
         c.execute(
             "DELETE FROM sessions WHERE hash=?",
             (st.digest(request.headers["authorization"][7:]),),
@@ -192,7 +203,11 @@ async def chat(turn: Turn):
         async def run():
             try:
                 async with locks[st.uid.get() % len(locks)]:
-                    reply = await respond(turn.text, emit)
+                    with st.turn_lease() as acquired:
+                        if not acquired:
+                            await emit("error","Another message is in progress. Please retry shortly.")
+                            return
+                        reply = await asyncio.wait_for(respond(turn.text, emit),timeout=100)
                 delay = float(os.getenv("WORD_DELAY", str(get_settings().word_delay)))
                 for word in reply.split(" "):
                     await emit("text", word + " ")
@@ -227,7 +242,8 @@ async def chat(turn: Turn):
 async def live(order_id: str):
     async def stream():
         prev = None
-        while True:
+        deadline = time.monotonic()+42
+        while time.monotonic()<deadline:
             try:
                 o = await invoke("track_order", {"order_id": order_id})
             except HTTPException:
@@ -270,7 +286,7 @@ def _serialize_group(c, code: str):
     if not g:
         raise HTTPException(404, "Group order link expired or not found")
     rows = c.execute(
-        "SELECT member, dish, qty FROM group_items WHERE code=? ORDER BY rowid",
+        "SELECT member, dish, qty FROM group_items WHERE code=? ORDER BY member,dish",
         (code,),
     ).fetchall()
     items = []
@@ -310,9 +326,9 @@ def _serialize_group(c, code: str):
 
 @app.post("/api/group")
 def create_group(body: GroupCreate):
-    with st.db() as c:
+    code = secrets.token_urlsafe(9)
+    with st.db(group=code) as c:
         p = st.profile(c)
-        code = secrets.token_urlsafe(9)
         now = time.time()
         c.execute(
             "INSERT INTO groups(code, owner, city, restaurant_id, title, created, expires) VALUES(?,?,?,?,?,?,?)",
@@ -323,7 +339,7 @@ def create_group(body: GroupCreate):
 
 @app.get("/api/group/{code}")
 def get_group(code: str):
-    with st.db() as c:
+    with st.db(group=code) as c:
         return _serialize_group(c, code)
 
 
@@ -335,7 +351,7 @@ def add_group_item(code: str, body: GroupItemAdd):
     r = restaurants.get(d["restaurant_id"])
     if not r or not r["is_open"]:
         raise HTTPException(400, "Restaurant is currently closed")
-    with st.db() as c:
+    with st.db(group=code) as c:
         g = c.execute(
             "SELECT * FROM groups WHERE code=? AND expires>?", (code, time.time())
         ).fetchone()
@@ -351,7 +367,7 @@ def add_group_item(code: str, body: GroupItemAdd):
         c.execute(
             """
             INSERT INTO group_items(code, member, dish, qty) VALUES(?,?,?,?)
-            ON CONFLICT(code, member, dish) DO UPDATE SET qty=MIN(50, qty+excluded.qty)
+            ON CONFLICT(code, member, dish) DO UPDATE SET qty=CASE WHEN group_items.qty+excluded.qty>50 THEN 50 ELSE group_items.qty+excluded.qty END
             """,
             (code, body.member.strip(), d["id"], body.quantity),
         )
@@ -360,7 +376,7 @@ def add_group_item(code: str, body: GroupItemAdd):
 
 @app.delete("/api/group/{code}/items")
 def remove_group_item(code: str, body: GroupItemRemove):
-    with st.db() as c:
+    with st.db(group=code) as c:
         g = c.execute(
             "SELECT * FROM groups WHERE code=? AND expires>?", (code, time.time())
         ).fetchone()
@@ -371,8 +387,8 @@ def remove_group_item(code: str, body: GroupItemRemove):
             (code, body.member.strip(), body.dish_id),
         )
         remaining = c.execute(
-            "SELECT COUNT(*) FROM group_items WHERE code=?", (code,)
-        ).fetchone()[0]
+            "SELECT COUNT(*) AS remaining FROM group_items WHERE code=?", (code,)
+        ).fetchone()["remaining"]
         if remaining == 0:
             c.execute("UPDATE groups SET restaurant_id=NULL WHERE code=?", (code,))
         return _serialize_group(c, code)
@@ -381,7 +397,7 @@ def remove_group_item(code: str, body: GroupItemRemove):
 @app.post("/api/group/{code}/import")
 async def import_group_to_cart(code: str):
     """Host imports group items into their own cart. Revalidates every diet & allergen guardrail."""
-    with st.db() as c:
+    with st.db(group=code) as c:
         g = _serialize_group(c, code)
     if not g["items"]:
         raise HTTPException(400, "Group cart is empty")

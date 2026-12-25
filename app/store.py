@@ -1,4 +1,4 @@
-"""Small, transactional SQLite store. Never store raw session tokens."""
+"""Small, transactional SQLite and PostgreSQL store. Never store raw session tokens."""
 
 import hashlib
 import hmac
@@ -11,6 +11,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Literal
 
+from psycopg.errors import UniqueViolation
+from . import postgres
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, field_validator
 
@@ -82,7 +84,14 @@ class Signup(Login):
 
 
 @contextmanager
-def db():
+def db(group=None):
+    if os.getenv("DATABASE_URL"):
+        with postgres.transaction(uid.get(None), group) as conn:
+            yield conn
+        return
+    if os.getenv("VERCEL"):
+        raise RuntimeError("DATABASE_URL required on Vercel")
+
     db_path = os.getenv("TWIGGY_DB", "twiggy.db")
     parent = os.path.dirname(db_path)
     if parent:
@@ -103,6 +112,10 @@ def db():
 
 
 def init():
+    if os.getenv("DATABASE_URL"):
+        with db() as c:
+            c.execute("SELECT 1 FROM users LIMIT 0")
+        return
     with db() as c:
         c.executescript("""
         CREATE TABLE IF NOT EXISTS users(
@@ -175,11 +188,13 @@ def digest(token):
 
 def identify(token):
     with db() as c:
+        if isinstance(c, postgres.Statements):
+            c.execute("SELECT set_config('twiggy.token',?,true)", (digest(token),))
         row = c.execute(
             "SELECT user FROM sessions WHERE hash=? AND expires>?",
             (digest(token), time.time()),
         ).fetchone()
-        return row[0] if row else None
+        return row["user"] if row else None
 
 
 def derive(password, salt):
@@ -195,14 +210,26 @@ def issue(profile=None, login=None):
         pw = salt + derive(login.password, salt) if login else None
         with db() as c:
             try:
-                user = c.execute(
-                    "INSERT INTO users(email,pw,profile) VALUES(?,?,?)",
-                    (email, pw, profile.model_dump_json()),
-                ).lastrowid
-            except sqlite3.IntegrityError:
+                if isinstance(c, postgres.Statements):
+                    user = c.execute(
+                        "SELECT nextval('twiggy.users_id_seq') AS id"
+                    ).fetchone()["id"]
+                    c.execute("SELECT set_config('twiggy.uid',?,true)", (str(user),))
+                    c.execute(
+                        "INSERT INTO users(id,email,pw,profile) VALUES(?,?,?,?)",
+                        (user, email, pw, profile.model_dump_json()),
+                    )
+                else:
+                    user = c.execute(
+                        "INSERT INTO users(email,pw,profile) VALUES(?,?,?) RETURNING id",
+                        (email, pw, profile.model_dump_json()),
+                    ).fetchone()["id"]
+            except (sqlite3.IntegrityError, UniqueViolation):
                 raise HTTPException(409, "Account already exists")
     else:
         with db() as c:
+            if isinstance(c, postgres.Statements):
+                c.execute("SELECT set_config('twiggy.lookup',?,true)", (email,))
             r = c.execute("SELECT id,pw FROM users WHERE email=?", (email,)).fetchone()
         if not r or not hmac.compare_digest(
             r["pw"][32:], derive(login.password, r["pw"][:32])
@@ -211,6 +238,8 @@ def issue(profile=None, login=None):
         user = r["id"]
     token = secrets.token_urlsafe(32)
     with db() as c:
+        if isinstance(c, postgres.Statements):
+            c.execute("SELECT set_config('twiggy.uid',?,true)", (str(user),))
         c.execute(
             "INSERT INTO sessions VALUES(?,?,?)",
             (digest(token), user, time.time() + 86400),
@@ -220,7 +249,9 @@ def issue(profile=None, login=None):
 
 def profile(c):
     return Profile.model_validate_json(
-        c.execute("SELECT profile FROM users WHERE id=?", (uid.get(),)).fetchone()[0]
+        c.execute("SELECT profile FROM users WHERE id=?", (uid.get(),)).fetchone()[
+            "profile"
+        ]
     )
 
 
@@ -232,11 +263,11 @@ def state(value=None):
     with db() as c:
         if value is not None:
             c.execute(
-                "INSERT OR REPLACE INTO chat VALUES(?,?)",
+                "INSERT INTO chat VALUES(?,?) ON CONFLICT(user) DO UPDATE SET state=excluded.state",
                 (uid.get(), json.dumps(value)),
             )
         row = c.execute("SELECT state FROM chat WHERE user=?", (uid.get(),)).fetchone()
-        return json.loads(row[0]) if row else {}
+        return json.loads(row["state"]) if row else {}
 
 
 def append_message(role: str, content: str, keep: int = 20):
@@ -268,3 +299,28 @@ def get_messages(limit: int = 12) -> list[dict]:
 def clear_messages():
     with db() as c:
         c.execute("DELETE FROM messages WHERE user=?", (uid.get(),))
+
+
+@contextmanager
+def turn_lease():
+    """Cross-instance guard without holding a connection during model calls."""
+    if not os.getenv("DATABASE_URL"):
+        yield True
+        return
+    key = secrets.token_hex(16)
+    with db() as c:
+        acquired = c.execute(
+            """INSERT INTO turn_leases VALUES(?,?,?)
+          ON CONFLICT(principal) DO UPDATE SET nonce=excluded.nonce,expires=excluded.expires
+          WHERE turn_leases.expires < ?""",
+            (uid.get(), key, time.time() + 180, time.time()),
+        ).rowcount
+    try:
+        yield bool(acquired)
+    finally:
+        if acquired:
+            with db() as c:
+                c.execute(
+                    "DELETE FROM turn_leases WHERE principal=? AND nonce=?",
+                    (uid.get(), key),
+                )

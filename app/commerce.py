@@ -245,7 +245,7 @@ def cart(c):
     lines = []
     name = None
     for row in c.execute(
-        "SELECT * FROM cart WHERE user=? ORDER BY rowid", (uid.get(),)
+        "SELECT * FROM cart WHERE user=? ORDER BY dish", (uid.get(),)
     ):
         d = dishes[row["dish"]]
         r = check(d, p)
@@ -352,7 +352,7 @@ def preview_order() -> Preview:
         code = secrets.token_urlsafe(24)
         expires = time.time() + 300
         c.execute(
-            "INSERT OR REPLACE INTO previews(user,code,expires,snapshot,asked) VALUES(?,?,?,?,0)",
+            "INSERT INTO previews(user,code,expires,snapshot,asked) VALUES(?,?,?,?,0) ON CONFLICT(user) DO UPDATE SET code=excluded.code,expires=excluded.expires,snapshot=excluded.snapshot,asked=0",
             (uid.get(), code, expires, current.model_dump_json()),
         )
         return Preview(

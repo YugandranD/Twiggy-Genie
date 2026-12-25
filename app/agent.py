@@ -328,6 +328,7 @@ async def run_llm_turn(
         messages = [dict(m) for m in base_messages]
         total_usage = Usage()
         tool_count = 0
+        mutated = False
         dish_cards_sent = False
         new_pending_code: str | None = None
         last_preview: dict[str, Any] | None = None
@@ -453,6 +454,10 @@ async def run_llm_turn(
                     tool_count += 1
                     try:
                         _, data = await mcp.call_tool(tc.name, clean_args)
+                        if tc.name in ("add_to_cart","update_cart","clear_cart","cancel_order"):
+                            mutated=True
+                            new_pending_code=None
+                            last_preview=None
                         ms = round((time.perf_counter() - t0) * 1000, 1)
                         await emit(
                             "tool",
@@ -515,6 +520,15 @@ async def run_llm_turn(
                 kind="max_rounds",
             )
         except ProviderError as exc:
+            if mutated:
+                # Another provider cannot safely replay a turn which already wrote data.
+                s.pop("code",None)
+                s.pop("second",None)
+                state(s)
+                await emit("meta",{"provider":provider.name,"model":provider.model,"fallback":idx>0,
+                    "usage":{"input_tokens":total_usage.input_tokens,"output_tokens":total_usage.output_tokens},
+                    "cost_usd":estimate_cost_usd(provider.model,total_usage.input_tokens,total_usage.output_tokens)})
+                return {"reply":"The AI connection stopped after a change. Check your cart or orders before continuing. Review the cart again to confirm."}
             last_error = str(exc)
             logging.warning("Provider %s failed: %s", provider.name, last_error)
             if idx + 1 < len(chain):
