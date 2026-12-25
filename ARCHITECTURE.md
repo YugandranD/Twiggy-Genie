@@ -7,7 +7,10 @@ flowchart TD
   W[Browser UI] -->|Bearer + SSE| H[FastAPI app/main.py]
   C[External MCP Client / Cursor / Inspector] -->|Streamable HTTP /mcp| H
   H -->|POST /api/chat| O[Orchestrator app/genie.py]
-  O -->|Primary / Secondary| A[LLM Agent app/agent.py]
+  O -->|Single constrained meal| B[Filtered shortlist]
+  B -->|Rank up to 10 dishes| P
+  B -->|Search, add and preview| T
+  O -->|General conversation| A[LLM Agent app/agent.py]
   A -->|google-genai / groq SDK| P[app/providers/]
   A -->|Timeout / 429 / No Keys| F[Deterministic Fallback Parser]
   O -->|No Keys| F
@@ -39,9 +42,15 @@ Registered MCP tools:
 11. `get_recommendations` (bonus: time-of-day + order history aware)
 12. `clear_cart` (utility)
 
-### 2. LLM Provider Layer & Honest Failover
-- Primary: Google Gemini (`google-genai` official SDK, configurable `GEMINI_MODEL`, default `gemini-2.5-flash`).
-- Secondary: Groq (`groq` official SDK, configurable `GROQ_MODEL`, default `llama-3.3-70b-versatile`).
+### 2. Meal selection and provider failover
+
+For an empty cart with no pending chat state, `guided_request` recognizes single meal requests, including dietary constraints, portions and time limits. The server calls `search_restaurants` with typed filters, converts the total cap to a per-portion cap and prefers options within the saved budget. The model receives up to ten candidates and selects one ID. Code checks membership and rejects unexpected tool calls before any write. When a model returns an invalid ID, the next configured provider can try before the server falls back to a local ranking.
+
+The server uses `add_to_cart` and `preview_order` to generate the actual price, ETA, quantity, address and approval prompt. If a search has no match, the model can rank alternatives for display only. The user must actively request a substitution. A vague meal, an edit without a cart or an unknown restaurant can trigger a clarification without a model call. The general tool loop still handles complex turns and follow-ups. Checkout runs in server code.
+
+
+- Primary: Google Gemini (`google-genai` official SDK, configurable `GEMINI_MODEL`, default `gemini-3.1-flash-lite`).
+- Secondary: Groq (`groq` official SDK, configurable `GROQ_MODEL`, default `openai/gpt-oss-120b`).
 - Failover order: Primary → Secondary (if configured & `ENABLE_FALLBACK=true`) → Deterministic rule-based parser (if `ENABLE_FALLBACK=true`).
 - Every chat turn emits an SSE `meta` event identifying `provider`, `model`, `fallback`, `fallback_reason`, `usage` (input/output tokens), and estimated `cost_usd`. The UI displays this status honestly in both the top bar pill and per-message metadata.
 - Compact tool results (`_compact_tool_result`) limit token bloat when returning search results to the LLM, while full structured dish cards (`dishes` SSE event) drive the visual UI directly from real backend data.

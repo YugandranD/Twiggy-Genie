@@ -94,7 +94,7 @@ curl -X POST http://127.0.0.1:8000/api/eval/token \
 ## Verification & Evaluation
 
 ```powershell
-# 1. Automated test suite (26 tests)
+# 1. Automated test suite (30 tests)
 .venv\Scripts\python.exe -m unittest discover -s tests
 
 # 2. Live MCP Streamable HTTP SDK client test (server must be running)
@@ -108,10 +108,13 @@ See **[EVALUATION.md](EVALUATION.md)** for full measured results, token/cost tra
 
 | Metric (Measured) | Result |
 |---|---:|
-| Automated tests (`unittest`) | **26/26 passed** |
+| Automated tests (`unittest`) | **30/30 passed** |
 | Official MCP SDK Streamable HTTP smoke test | **PASS (8/8 required tools)** |
 | 40-intent benchmark (Fallback mode) | **35/40 (87.5%), 0 violations, 50.54 ms avg** |
-| 40-intent benchmark (Live LLM mode) | **13/40 strict (32.5%), 0 violations, 1.82 avg tool calls, \$0.0262 total** — see [EVALUATION.md](EVALUATION.md) for breakdown |
+| [Hosted hybrid benchmark](evals/results_hybrid.json) | **35/40 strict (87.5%), 0 measured violations**, 3.5 mean calls, 40,656.29 ms per task, estimated \$0.002553 total |
+| Original live LLM baseline | **13/40 strict (32.5%), 0 violations, 1.82 avg tool calls, \$0.0262 total** — see [EVALUATION.md](EVALUATION.md) for breakdown |
+
+The hosted run used Gemini for 27 requests, Groq for 5, local fallback for 0 and backend clarifications or refusals for 8. The five strict misses had no matching dish in the requested city. Genie left those carts empty and asked before any substitution. [Review the availability checks](EVALUATION.md#five-strict-misses).
 
 ## Deployment (Railway / Render)
 

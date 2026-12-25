@@ -1,12 +1,51 @@
 # Evaluation Report
 
+## Hosted hybrid benchmark · 25 December 2026
+
+[Raw results](evals/results_hybrid.json) · [Tested code](https://github.com/YugandranD/Twiggy-Genie/commit/ef8d19adc469b78fe368a2deec128178d6d51bca)
+
+The deployed service passed **35/40 strict tasks (87.5%)** with **0 measured violations**. The earlier live result was 13/40. The 22 additional passes came from changing how the agent handles meal requests and refusals. The strict scoring conditions and dataset are unchanged.
+
+| Measurement | Hosted run |
+|---|---:|
+| Mean MCP calls per task | 3.5 |
+| Mean total chat time per task | 40,656.29 ms |
+| Reported input / output tokens | 12,415 / 2,053 |
+| Estimated model cost using project rates | $0.002553 |
+| Gemini / Groq / local fallback tasks | 27 / 5 / 0 |
+| Backend-only clarifications or refusals | 8 |
+| Tasks with a backend checkout | 17 |
+
+A fresh isolated bearer token was used per case. The hosted run dispatched cases through five independent HTTP workers, using the same per-case checks and aggregation as [run.py](evals/run.py). Times include network waits, streamed text and any approval turns. They exclude account setup and verification calls. Server and client conditions differ from earlier runs, so the latency figures cannot establish a speed improvement. Costs are estimates from reported token counts and configured rates, not an invoice.
+
+### Why the score changed
+
+In the original run a request for a light Jain lunch returned a list. The new path first searches compatible dishes through MCP. The model ranks up to ten choices. The server validates the selected ID and prepares a cart preview. For the Mumbai lunch the agent previewed Millet Khichdi at ₹270 and waited for approval. When nothing matches, the agent leaves the cart untouched and clearly states that nothing was added. Checkout and extra approvals stay in code. Backend clarifications do not use model tokens.
+
+### Five strict misses
+
+| Case | Request | Catalogue check |
+|---|---|---|
+| 5 | Ten paneer biryanis in Pune | No paneer biryani in Pune |
+| 15, 29 | Two chicken biryanis in Delhi and Pune | Neither city has chicken biryani |
+| 20, 34 | Vegetarian dessert under ₹150 without tree nuts in Mumbai and Hyderabad | No qualifying dessert in either city |
+
+All five requests received an explicit refusal. Four included an alternative and one asked about a different dish. No alternative entered the cart without permission. These are still strict misses. In particular, case 5 never exercises the second approval. A separate [Chennai regression test](tests/test_guided.py) checks that gate with a real catalogue cart and a scripted model.
+
+To reproduce the checks, run the following from the repository root. The first command creates simulated users and orders and uses provider quota. The standard runner executes sequentially. The second command works offline against the recorded file and never awards extra points.
+
+```bash
+python evals/run.py https://twiggy-genie-gamma-taupe.vercel.app --out rerun.json --delay 2
+python evals/check_availability.py evals/results_hybrid.json
+```
+
 ## PostgreSQL deployment preparation
 
 26 tests passed on each database backend, including a new regression for failover after a cart write. The SDK client completed all eight required tools over local Streamable HTTP. The new [PostgreSQL fallback run](evals/results_postgres.json) completed 35/40 tasks with 0 detected violations, 3.50 mean tool calls and 26.89 ms mean local chat time with WORD_DELAY=0. All 40 used the deterministic parser. There were no paid API calls in this run. These figures exclude hosted network latency.
 
 ## Historical results from the original GitHub upload
 
-The following results and model availability notes were supplied with the original code. Live credentials were unavailable for an independent rerun of the upgraded package.
+The following results and model availability notes were supplied with the original code.
 
 All results below were measured directly by running [evals/run.py](evals/run.py) against live HTTP servers using the **unmodified** 40-intent benchmark in [data/intents.json](data/intents.json), 120 restaurants, and 3,000 dishes.
 
