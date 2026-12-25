@@ -552,18 +552,30 @@ async function watchOrder(order) {
   updateLiveSidebar(order);
   if (watches.has(order.order_id)) return;
   watches.set(order.order_id, order.status);
+  const finished = () => ["CANCELLED", "DELIVERED"].includes(watches.get(order.order_id));
+  let failures = 0;
   try {
-    const res = await api("live/" + order.order_id, undefined, "GET");
-    await readSSE(res, ({ value: o }) => {
-      if (watches.get(o.order_id) !== o.status) {
-        watches.set(o.order_id, o.status);
-        upsertTimeline(o);
-      } else {
-        updateLiveSidebar(o);
+    while (!finished() && failures < 5) {
+      try {
+        const res = await api("live/" + order.order_id, undefined, "GET");
+        let received = false;
+        await readSSE(res, ({ value: o }) => {
+          received = true;
+          if (watches.get(o.order_id) !== o.status) {
+            watches.set(o.order_id, o.status);
+            upsertTimeline(o);
+          } else {
+            updateLiveSidebar(o);
+          }
+        });
+        failures = received ? 0 : failures + 1;
+      } catch {
+        failures++;
       }
-    });
-  } catch {
-    // Silent pause; user can open Orders dialog
+      if (!finished()) await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** failures));
+    }
+  } finally {
+    watches.delete(order.order_id);
   }
 }
 
