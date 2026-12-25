@@ -54,6 +54,8 @@ class AgentAndGuardrailsTest(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         env = patch.dict(
             os.environ,
+            DATABASE_URL=os.environ.get("TWIGGY_TEST_DATABASE_URL",""),
+            VERCEL="",
             TWIGGY_DB=tmp.name + "/agent_test.db",
             WORD_DELAY="0",
             STAGE_SECONDS="30",
@@ -216,6 +218,21 @@ class AgentAndGuardrailsTest(unittest.TestCase):
         hist = self.http.post("/api/tools/order_history", json={}, headers=h).json()["result"]
         self.assertEqual(len(hist), 1)
         self.assertEqual(hist[0]["status"], "PLACED")
+
+    def test_no_replay_after_cart_write(self):
+        h=self.user()
+        def fail(messages,tools):
+            raise ProviderError("timeout",kind="timeout")
+        primary=ScriptedProvider(name="gemini",steps=[
+          lambda m,t: ProviderResponse(tool_calls=[ToolCallRequest(id="a",name="add_to_cart",args={"dish_id":"D0001"})],usage=Usage(10,3)),
+          fail])
+        secondary=ScriptedProvider(name="groq",steps=[])
+        set_override_providers([primary,secondary])
+        events=self.chat_events(h,"order dosa")
+        self.assertEqual(secondary.calls,0)
+        self.assertIn("after a change","".join(e["value"] for e in events if e["type"]=="text"))
+        cart=self.http.post("/api/tools/view_cart",headers=h,json={}).json()
+        self.assertEqual(cart["items"][0]["quantity"],1)
 
     def test_provider_failover_chain_and_fallback(self):
         h = self.user()

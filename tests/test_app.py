@@ -20,6 +20,8 @@ class Flow(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         env = patch.dict(
             os.environ,
+            DATABASE_URL=os.environ.get("TWIGGY_TEST_DATABASE_URL",""),
+            VERCEL="",
             TWIGGY_DB=tmp.name + "/test.db",
             WORD_DELAY="0",
             STAGE_SECONDS="30",
