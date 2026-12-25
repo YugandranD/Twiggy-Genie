@@ -24,3 +24,29 @@ jobs:
           python tests/mcp_client.py
           python evals/run.py
           python -c "import json; s=json.load(open('evals/results.json'))['summary']; assert s['violations']==0 and s['passed']>=35"
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: twiggy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:local_ci_only@localhost:5432/twiggy_test
+      TWIGGY_TEST_DATABASE_URL: postgresql://postgres:local_ci_only@localhost:5432/twiggy_test
+      LLM_PROVIDER: fallback
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/check_catalogue.py
+      - run: python scripts/migrate.py
+      - run: python -m unittest discover -s tests
