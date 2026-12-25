@@ -173,7 +173,11 @@ function setEngineStatus(info) {
   const label = $("engine-label");
   if (!info) return;
   pill.classList.remove("live", "fallback");
-  if (info.is_fallback || info.fallback) {
+  const engine = info.active_provider || info.provider;
+  if (["backend", "guardrail", "backend-confirm"].includes(engine)) {
+    label.textContent = engine === "backend-confirm" ? "Checkout" : "Order checks";
+    pill.title = info.model || info.active_model || "Server checks";
+  } else if (engine === "fallback" || info.is_fallback) {
     pill.classList.add("fallback");
     label.textContent = "Fallback parser";
     pill.title = info.fallback_reason || "Using deterministic rule-based parser";
@@ -618,7 +622,7 @@ async function ask(text) {
       if (type === "meta") {
         metaInfo = value;
         setEngineStatus({
-          is_fallback: value.fallback,
+          is_fallback: value.provider === "fallback",
           active_provider: value.provider,
           active_model: value.model,
           fallback_reason: value.fallback_reason,
@@ -656,7 +660,7 @@ async function ask(text) {
     if (replyBubble && !replyBubble.classList.contains("error")) {
       const metaRow = node("div", botRow, "", "bubble-meta");
       if (metaInfo) {
-        const tag = metaInfo.fallback
+        const tag = metaInfo.provider === "fallback"
           ? "Rule-based fallback"
           : `${metaInfo.provider} · ${metaInfo.model}`;
         const pill = node("span", metaRow, tag, "meta-tag" + (metaInfo.fallback ? " fallback" : ""));
