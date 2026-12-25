@@ -82,6 +82,10 @@ def get_settings() -> Settings:
         "127.0.0.1",
         "testserver",
     ]
+    for env in ("VERCEL_URL","VERCEL_BRANCH_URL","VERCEL_PROJECT_PRODUCTION_URL"):
+        hostname=os.getenv(env)
+        if hostname and hostname not in hosts:
+            hosts.append(hostname)
     return Settings(
         gemini_api_key=(os.getenv("GEMINI_API_KEY") or "").strip(),
         gemini_model=(os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip()
