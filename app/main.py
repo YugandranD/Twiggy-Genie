@@ -136,6 +136,8 @@ def login(body: st.Login):
 @app.post("/api/logout")
 def logout(request: Request):
     with st.db() as c:
+        if isinstance(c,st.postgres.Statements):
+            c.execute("SELECT set_config('twiggy.token',?,true)",(st.digest(request.headers["authorization"][7:]),))
         c.execute(
             "DELETE FROM sessions WHERE hash=?",
             (st.digest(request.headers["authorization"][7:]),),
@@ -324,9 +326,9 @@ def _serialize_group(c, code: str):
 
 @app.post("/api/group")
 def create_group(body: GroupCreate):
-    with st.db() as c:
+    code = secrets.token_urlsafe(9)
+    with st.db(group=code) as c:
         p = st.profile(c)
-        code = secrets.token_urlsafe(9)
         now = time.time()
         c.execute(
             "INSERT INTO groups(code, owner, city, restaurant_id, title, created, expires) VALUES(?,?,?,?,?,?,?)",
@@ -337,7 +339,7 @@ def create_group(body: GroupCreate):
 
 @app.get("/api/group/{code}")
 def get_group(code: str):
-    with st.db() as c:
+    with st.db(group=code) as c:
         return _serialize_group(c, code)
 
 

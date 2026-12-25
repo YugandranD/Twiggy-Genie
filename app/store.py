@@ -188,6 +188,8 @@ def digest(token):
 
 def identify(token):
     with db() as c:
+        if isinstance(c, postgres.Statements):
+            c.execute("SELECT set_config('twiggy.token',?,true)", (digest(token),))
         row = c.execute(
             "SELECT user FROM sessions WHERE hash=? AND expires>?",
             (digest(token), time.time()),
@@ -208,14 +210,26 @@ def issue(profile=None, login=None):
         pw = salt + derive(login.password, salt) if login else None
         with db() as c:
             try:
-                user = c.execute(
-                    "INSERT INTO users(email,pw,profile) VALUES(?,?,?) RETURNING id",
-                    (email, pw, profile.model_dump_json()),
-                ).fetchone()["id"]
+                if isinstance(c, postgres.Statements):
+                    user = c.execute(
+                        "SELECT nextval('twiggy.users_id_seq') AS id"
+                    ).fetchone()["id"]
+                    c.execute("SELECT set_config('twiggy.uid',?,true)", (str(user),))
+                    c.execute(
+                        "INSERT INTO users(id,email,pw,profile) VALUES(?,?,?,?)",
+                        (user, email, pw, profile.model_dump_json()),
+                    )
+                else:
+                    user = c.execute(
+                        "INSERT INTO users(email,pw,profile) VALUES(?,?,?) RETURNING id",
+                        (email, pw, profile.model_dump_json()),
+                    ).fetchone()["id"]
             except (sqlite3.IntegrityError, UniqueViolation):
                 raise HTTPException(409, "Account already exists")
     else:
         with db() as c:
+            if isinstance(c, postgres.Statements):
+                c.execute("SELECT set_config('twiggy.lookup',?,true)", (email,))
             r = c.execute("SELECT id,pw FROM users WHERE email=?", (email,)).fetchone()
         if not r or not hmac.compare_digest(
             r["pw"][32:], derive(login.password, r["pw"][:32])
@@ -224,6 +238,8 @@ def issue(profile=None, login=None):
         user = r["id"]
     token = secrets.token_urlsafe(32)
     with db() as c:
+        if isinstance(c, postgres.Statements):
+            c.execute("SELECT set_config('twiggy.uid',?,true)", (str(user),))
         c.execute(
             "INSERT INTO sessions VALUES(?,?,?)",
             (digest(token), user, time.time() + 86400),

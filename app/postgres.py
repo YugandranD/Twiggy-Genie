@@ -60,6 +60,10 @@ def transaction(principal=None, group=None):
         with conn.transaction():
             conn.execute("SET LOCAL search_path TO pg_catalog, twiggy")
             conn.execute("SET LOCAL lock_timeout='5s'")
+            conn.execute(
+                "SELECT set_config('twiggy.uid',%s,true),set_config('twiggy.invite',%s,true)",
+                (str(principal or ""), group or ""),
+            )
             if principal is not None:
                 # Serialize mutations and preview consumption across function instances.
                 conn.execute("SELECT pg_advisory_xact_lock(%s::bigint)", (principal,))
