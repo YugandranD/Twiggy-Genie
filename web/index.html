@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twiggy Genie — Food Ordering Assistant</title>
+    <link rel="icon" href="bowl.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="bar">
+        <div class="brand-group">
+          <button id="home" class="brand" aria-label="New conversation" title="Start new conversation">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-word"><strong>twiggy</strong><em>Genie</em></span>
+          </button>
+          <button id="location" class="location-btn" title="Change city, address & dietary preferences">
+            <i data-icon="pin"></i>
+            <span class="loc-copy">
+              <small>Delivering to</small>
+              <strong id="city">Chennai</strong>
+            </span>
+            <i data-icon="chev"></i>
+          </button>
+        </div>
+
+        <div class="status-pill" id="engine-badge" title="Active AI engine status" role="status">
+          <span class="status-dot"></span>
+          <span id="engine-label">Checking engine</span>
+        </div>
+
+        <nav class="topnav">
+          <button id="group-btn" class="nav-btn" title="Start or open a group order">
+            <i data-icon="users"></i><span>Group</span>
+          </button>
+          <button id="history" class="nav-btn" title="Past orders & tracking">
+            <i data-icon="clock"></i><span>Orders</span>
+          </button>
+          <button id="account" class="account-btn" title="Sign in or manage profile">
+            <i data-icon="person"></i><span>Sign in</span>
+          </button>
+          <button id="mobile-cart" class="mobile-cart-btn" aria-label="Open cart">
+            <i data-icon="bag"></i><b id="badge">0</b>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="chat-pane" aria-label="Conversational ordering">
+        <div id="scroll" class="chat-scroll">
+          <div id="welcome" class="welcome">
+            <div class="welcome-top">
+              <div class="welcome-copy">
+                <p class="eyebrow" id="meal-eyebrow">Smart Ordering</p>
+                <h1>Order the exact meal you’re <em>craving.</em></h1>
+                <p class="lead">
+                  Ask in English, Hinglish, or Tanglish. Genie searches real menus, checks your diet and allergens on the backend, and never orders without your explicit confirmation.
+                </p>
+              </div>
+              <img src="bowl.svg" class="hero-art" alt="Illustrated noodle bowl" />
+            </div>
+
+            <div class="prompt-grid" id="ideas">
+              <button type="button" class="prompt-card" data-ask="Order something spicy under ₹300 that arrives within 30 minutes">
+                <span class="prompt-ico ico-spice"><i data-icon="chilli"></i></span>
+                <span class="prompt-text">
+                  <strong>Spicy under ₹300</strong>
+                  <small>Fast delivery within 30 min</small>
+                </span>
+              </button>
+              <button type="button" class="prompt-card" data-ask="Recommend a meal for right now">
+                <span class="prompt-ico ico-leaf"><i data-icon="spark"></i></span>
+                <span class="prompt-text">
+                  <strong>Right now picks</strong>
+                  <small>Time-of-day & history aware</small>
+                </span>
+              </button>
+              <button type="button" class="prompt-card" data-ask="Kuch teekha chahiye 300 ke andar">
+                <span class="prompt-ico ico-lang"><i data-icon="chat"></i></span>
+                <span class="prompt-text">
+                  <strong>Hinglish search</strong>
+                  <small>“Kuch teekha 300 ke andar”</small>
+                </span>
+              </button>
+              <button type="button" class="prompt-card" data-ask="Something nice">
+                <span class="prompt-ico ico-clock"><i data-icon="compass"></i></span>
+                <span class="prompt-text">
+                  <strong>Help me decide</strong>
+                  <small>One quick clarifying question</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div id="feed" class="feed" aria-live="polite"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer-tools" id="quick-actions" aria-label="Quick actions">
+            <button type="button" class="chip" data-ask="Show me something similar but cheaper">Cheaper option</button>
+            <button type="button" class="chip" data-ask="Make it two">Make it two</button>
+            <button type="button" class="chip" data-ask="Order my usual">My usual</button>
+            <button type="button" class="chip" data-ask="Track my order">Track order</button>
+          </div>
+          <form id="compose" class="composer">
+            <button type="button" id="voice-btn" class="icon-btn" title="Voice ordering" aria-label="Start voice input">
+              <i data-icon="mic"></i>
+            </button>
+            <input
+              id="message"
+              placeholder="Ask for a dish, budget, spice level, or edit your cart…"
+              aria-label="Message Genie"
+              maxlength="500"
+              autocomplete="off"
+              required
+            />
+            <button type="button" id="tts-toggle" class="icon-btn" title="Toggle read-aloud replies" aria-pressed="false" aria-label="Toggle text-to-speech">
+              <i data-icon="speaker"></i>
+            </button>
+            <button type="submit" id="send" class="send-btn" aria-label="Send message">
+              <i data-icon="arrow"></i>
+            </button>
+          </form>
+          <div class="composer-foot">
+            <span>Every cart change invalidates prior confirmations. Backend enforces diet, allergens &amp; budget.</span>
+            <button type="button" id="new-chat" class="link-btn">New chat</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+      <aside id="side" class="sidebar" aria-label="Cart and preferences">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <section class="panel cart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Your order</h2>
+              <small id="cart-rest" class="muted">Select dishes from one restaurant</small>
+            </div>
+            <div class="head-right">
+              <span id="count" class="count-pill">0 items</span>
+              <button type="button" id="closecart" class="close-btn" aria-label="Close cart">×</button>
+            </div>
+          </div>
+
+          <div id="lines" class="cart-lines"></div>
+
+          <div id="empty" class="cart-empty">
+            <img src="bag.svg" alt="" />
+            <h3>Bag is empty</h3>
+            <p>Ask Genie for a meal or tap Add on any dish card.</p>
+          </div>
+
+          <div id="budget-bar-wrap" class="budget-wrap" hidden>
+            <div class="budget-labels">
+              <span id="budget-used-label">₹0 of ₹500 budget</span>
+              <span id="eta-label"></span>
+            </div>
+            <div class="budget-track">
+              <div id="budget-fill" class="budget-fill"></div>
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Item total</span>
+              <strong id="total">₹0</strong>
+            </div>
+            <div class="summary-row sub">
+              <span>Delivery address</span>
+              <span id="addr-mini" class="addr-text">City centre</span>
+            </div>
+          </div>
+
+          <div class="cart-actions">
+            <button type="button" class="btn-primary" id="review" disabled>Preview order</button>
+            <button type="button" class="btn-ghost" id="clear-cart-btn" hidden>Clear</button>
+          </div>
+        </section>
+
+        <section class="panel prefs-panel">
+          <div class="panel-head compact">
+            <strong>Safety &amp; preferences</strong>
+            <button type="button" id="edit" class="link-btn accent">Edit</button>
+          </div>
+          <div id="tags" class="tag-list"></div>
+          <p class="safety-note">Dataset allergen labels only. Cross-contact cannot be verified.</p>
+        </section>
+
+        <section id="live-order-card" class="panel live-card" hidden>
+          <div class="panel-head compact">
+            <strong>Active delivery</strong>
+            <button type="button" id="open-orders-mini" class="link-btn accent">Details</button>
+          </div>
+          <div id="live-order-body"></div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="modal" class="modal">
+      <div class="modal-head">
+        <h2 id="title"></h2>
+        <form method="dialog">
+          <button class="close-btn" aria-label="Close">×</button>
+        </form>
+      </div>
+      <div id="content" class="modal-body"></div>
+      <p id="error" class="modal-error" role="alert"></p>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

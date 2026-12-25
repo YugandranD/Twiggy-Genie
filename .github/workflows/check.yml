@@ -1,0 +1,26 @@
+name: Verify Twiggy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      WORD_DELAY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Check remote tools and run all intents
+        run: |
+          uvicorn app.main:app &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8000/ >/dev/null
+          python tests/mcp_client.py
+          python evals/run.py
+          python -c "import json; s=json.load(open('evals/results.json'))['summary']; assert s['violations']==0 and s['passed']>=35"

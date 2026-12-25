@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#663913" opacity=".32"/></pattern>
+<path id="star" d="M0-11 Q1-2 9 0 Q1 2 0 11 Q-1 2-9 0 Q-1-2 0-11"/>
+</defs>
+<circle cx="149" cy="88" r="73" fill="#ffcf54"/><circle cx="149" cy="88" r="73" fill="url(#dots)"/>
+<ellipse cx="151" cy="155" rx="89" ry="6" fill="#e6d6b6"/>
+<g fill="#d54020"><use href="#star" x="55" y="77"/><use href="#star" x="241" y="101"/><use href="#star" transform="translate(74 40) scale(.6)"/></g>
+<g stroke="#203b2f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#faf4df" d="M121 138l-4 12q29 10 58 0l-3-13Z"/>
+<path d="M70 91Q80 146 146 146T222 91" fill="#ef4a27"/>
+<path d="M79 109q67 23 134 0" fill="none" stroke="#fff5dc" stroke-width="4"/>
+<path d="M83 116q62 22 126 0" fill="none" stroke="#fff5dc" stroke-width="2"/>
+<ellipse cx="146" cy="91" rx="77" ry="16" fill="#fff5dc"/>
+<ellipse cx="146" cy="92" rx="69" ry="10" fill="#ad331c"/>
+<path d="M94 89C72 82 84 61 95 72Q93 51 110 66Q125 83 113 91Z" fill="#549754"/>
+<path d="M110 90L95 75m13 10l-2-12" fill="none"/>
+<path d="M167 94c-9-14 1-32 14-33 17-2 31 16 21 29Q185 99 167 94Z" fill="#fff9db"/>
+<circle cx="185" cy="81" r="9" fill="#ffa02c"/>
+<path d="M108 90C123 77 115 47 125 39H161C150 47 173 81 159 96" fill="#f8b52a"/>
+<path d="M118 91C133 74 118 43 133 39M130 92C137 78 130 45 141 40M140 94C149 75 138 51 149 39M151 94C162 69 143 52 157 40" fill="none"/>
+<path d="M115 36L253 6q6-1 6 5L116 39ZM117 44L260 26q6 0 4 6L117 47Z" fill="#e34223"/>
+<path d="M125 48Q126 29 131 33L130 46M136 46Q135 28 143 31L143 44M149 44Q146 27 154 29L155 42" stroke="#ffda72" stroke-width="5" fill="none"/>
+<path d="M100 93q15-16 26 1m-11 1q18-18 29 0m-12 2q15-18 31 0" stroke="#ffce54" stroke-width="5" fill="none"/>
+<path d="M91 50q8-6 2-13t2-14M104 54q9-7 4-13" fill="none"/>
+<path d="M58 108l-15 6m18 3-8 9m172-57 9-12m-3 21 15-6" fill="none"/>
+</g></svg>

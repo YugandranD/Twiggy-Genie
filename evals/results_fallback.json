@@ -1,0 +1,852 @@
+{
+  "summary": {
+    "engine_status": {
+      "active_provider": "fallback",
+      "active_model": "deterministic-rule-parser",
+      "is_fallback": true,
+      "fallback_reason": "Configured to use rule-based fallback"
+    },
+    "tasks": 40,
+    "passed": 35,
+    "pass_rate_pct": 87.5,
+    "violations": 0,
+    "mean_calls": 3.5,
+    "mean_ms": 50.54,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "model_cost_usd": 0.0,
+    "fallback_intents": 40,
+    "provider_counts": {
+      "fallback": 40
+    },
+    "failed": [
+      5,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 115.08,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · 18 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 2,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 65.01,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Sprouts Chaat (Combo) from Tadka Co 86 · ₹403 · 23 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 3,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 41.09,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Hyderabadi Chicken Biryani (Combo) for ₹228 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 4,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 25.72,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "What dish or cuisine are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 40.15,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 10 × Vada Pav for ₹920 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 6,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 19.63,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "I couldn’t match that restaurant. Which restaurant did you mean?"
+    },
+    {
+      "id": 7,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 72.94,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Dabeli (Large) from Urban Junction 109 · ₹92 · 19 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 8,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 75.85,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68 · ₹462 · 37 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 9,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 78.71,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Millet Khichdi (Special) from Tadka Co 57 · ₹270 · 28 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 10,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 32.54,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Veg Dum Biryani (Combo) for ₹286 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 11,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 21.15,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 40.25,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Hyderabadi Chicken Biryani (Combo) for ₹228 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 13,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 70.75,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Gulab Jamun (Regular) from Dosa Junction 7 · ₹148 · 22 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 14,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 65.75,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Dabeli from Spice Point 50 · ₹204 · 28 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 15,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 37.9,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 2 × Pav Bhaji (Regular) for ₹184 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 16,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 76.02,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Millet Khichdi from Spice House 94 · ₹322 · 38 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 17,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 35.95,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Vada Pav for ₹92 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 18,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 22.87,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 42.32,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Dabeli (Large) for ₹92 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 20,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 36.3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Pani Puri for ₹136 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 21,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 65.94,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Pani Puri from Dragon Kitchen 69 · ₹143 · 19 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 22,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 69.83,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹456 · 26 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 23,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 67.57,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 22 min to City centre, Pune. Place this order? Reply yes."
+    },
+    {
+      "id": 24,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 38.53,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Sprouts Chaat (Large) for ₹338 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 25,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 21.93,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 26,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 38.11,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Mutton Biryani for ₹184 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 27,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 68.56,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Gulab Jamun (Large) from Sweet Co 111 · ₹126 · 35 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 28,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 61.11,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 · 23 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 29,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 39.74,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 2 × Vada Pav for ₹184 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 30,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 77.6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Medu Vada (Special) from Tiffin Junction 90 · ₹341 · 21 min to City centre, Chennai. Place this order? Reply yes."
+    },
+    {
+      "id": 31,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 36.36,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Dabeli (Large) for ₹92 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 32,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 21.68,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 33,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 44.42,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Pav Bhaji (Regular) for ₹92 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 34,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 31.37,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "I couldn’t find a compatible match at an open restaurant. Nothing added. Would you like a different dish?"
+    },
+    {
+      "id": 35,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 82.89,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 22 min to City centre, Pune. Place this order? Reply yes."
+    },
+    {
+      "id": 36,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 70.88,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹456 · 49 min to City centre, Chennai. Place this order? Reply yes."
+    },
+    {
+      "id": 37,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 62.65,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Medu Vada from Sweet Corner 85 · ₹341 · 21 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 38,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 44.36,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Veg Dum Biryani (Combo) for ₹184 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 39,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 19.73,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 40,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 42.45,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "fallback"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible match. Nothing added. How about 1 × Veg Dum Biryani (Combo) for ₹286 instead? Say “try that” for a preview."
+    }
+  ]
+}

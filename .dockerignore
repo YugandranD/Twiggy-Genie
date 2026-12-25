@@ -1,0 +1,8 @@
+.git
+.env*
+*.db*
+**/__pycache__
+.venv
+.ruff_cache
+tests
+evals
