@@ -8,6 +8,36 @@ An AI-powered Indian food-ordering assistant and authenticated Streamable HTTP M
 
 > Orders are simulated. PostgreSQL is selected by DATABASE_URL and SQLite remains available locally. No real payment or external delivery service is connected.
 
+## Test login and guest access
+
+**No shared password is needed.** Open the [live demo](https://twiggy-genie-gamma-taupe.vercel.app) in a fresh private window. On first load, the app calls `POST /api/eval/token` and stores the isolated guest token in the tab's session storage. The token expires after 24 hours.
+
+1. Select the city at the top or **Edit**. Choose **Bengaluru**, **Vegetarian**, exclude **peanut**, and set a ₹500 budget. Leave the sample address in place and select **Save preferences**. Saving clears any existing cart and pending approval.
+2. Send “Order something spicy under ₹300 that arrives in 30 minutes.” Check the tool activity, price, delivery estimate and cart preview.
+3. Reply **yes** to place a simulated order, then open **Orders** to track it. To test the extra approval, start a fresh guest session in Chennai with a vegetarian profile and ask for ten paneer biryanis. A total above ₹2,000 requires a second confirmation.
+
+**Account testing** is optional. Select **Sign in → New here? Create an account**, enter a unique test email and a password of 8–128 characters, then select **Create account**. Use those credentials in another private session to test sign-in. Guest orders stay with the guest account.
+
+## Feature status
+
+| Area | Status | What to expect |
+|---|---|---|
+| Commerce and MCP | Implemented | Six cities, 120 restaurants, 3,000 dishes and all eight required tools over authenticated Streamable HTTP |
+| Chat and cart | Implemented | Streamed replies, tool activity, cart edits, previews and server-enforced checkout approvals |
+| Safety | Implemented | Diet and allergen checks against catalogue labels, closed-restaurant checks and single-use approvals |
+| Tracking and groups | Simulated orders | Five delivery stages over SSE, order history and invite links with host safety checks |
+| Voice and languages | Partial | Speech input and read-aloud depend on browser support. Hinglish and Tanglish cover common phrases. |
+| Hosted evaluation | 35/40 strict | Five requested meals were unavailable. See the [report](EVALUATION.md) for latency, provider usage and limitations. |
+
+## AI usage log
+
+| Phase | Tool | Contribution and verification |
+|---|---|---|
+| Development | ChatGPT / Codex | Generated and revised backend, MCP, UI, tests, documentation and deployment code. Automated checks covered order isolation, diet restrictions, approvals and provider failures. |
+| Development | Google Antigravity | Assisted with the chat interface, Gemini and Groq integration, multilingual input and evaluation workflow. The original [live benchmark](evals/results_llm.json) recorded 13/40 strict passes. |
+| Evaluation and fixes | ChatGPT / Codex | Investigated missed previews and refusals, added constrained dish ranking and reran all 40 cases on the hosted app. The [recorded run](evals/results_hybrid.json) keeps the original scoring criteria. |
+| Runtime | Gemini and Groq | Rank compatible dishes or request MCP tools. The backend verifies selections and controls checkout. The hosted run used Gemini on 27 tasks, Groq on 5 and backend-only handling on 8. |
+
 ## Quick Start
 
 ### Windows (One-Click)
@@ -31,9 +61,9 @@ Never hardcode keys or paste them into frontend JavaScript. Create `.env` from [
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 LLM_PROVIDER=gemini
 ENABLE_FALLBACK=true
 ```

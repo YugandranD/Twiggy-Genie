@@ -23,6 +23,35 @@ flowchart TD
   H -->|Auth, Profiles, Messages, Groups| S
 ```
 
+## Data model
+
+The [PostgreSQL schema](migrations/001_twiggy.sql) holds account and order state. Local SQLite uses the same logical entities. Restaurant and dish records come from read-only JSON. The application resolves each dish ID against the catalogue because the database has no foreign key to those files.
+
+| Table | Key and relationship | Stored state |
+|---|---|---|
+| `users` | Primary key `id` | JSON profile with city, address, optional coordinates, diet, allergens and budget. Guest email and password fields are null. |
+| `sessions` | Token hash identifies a session. Many sessions can reference one user. | Expiry timestamp for each bearer token |
+| `cart` | Composite key `(user, dish)` | One quantity per dish. Commerce code enforces one restaurant per cart. |
+| `previews` | One row per user, unique confirmation code | Cart snapshot, five-minute expiry and `asked` flag for the second approval |
+| `orders` | Order ID, many orders per user | Approved snapshot, creation time and cancellation flag |
+| `chat` | One row per user | Current conversation state, including saved filters and pending approval details |
+| `messages` | Message ID, many messages per user | Role, text and timestamp for recent conversation history |
+| `groups` | Invite code, linked to the owner | City, restaurant, title, creation time and expiry |
+| `group_items` | Composite key `(code, member, dish)` | Proposed quantities under an invitation. The host must import them into a cart. |
+| `turn_leases` | User ID in `principal` | Nonce and expiry for a temporary PostgreSQL chat lock |
+
+**Checkout example.** A user previews a one-portion cart and then changes it to two. The edit invalidates the old approval. At checkout the server checks the user, code, expiry and current cart against the saved snapshot. For an over-budget or high-value cart, the first approval sets `asked`. Only a subsequent confirmed request can complete checkout. A successful transaction writes the approved snapshot to `orders` and clears the cart and preview.
+
+## Design trade-offs
+
+| Decision | Benefit | Cost or limitation |
+|---|---|---|
+| Load the supplied catalogue from JSON | Every instance uses the same dish IDs and prices, making evaluations reproducible. | Menu and availability changes need a new deployment. A live service would need inventory updates. |
+| Use SQLite locally and PostgreSQL on Vercel | Local testing needs no database service. Hosted instances share durable carts and orders. | Both storage paths need tests. PostgreSQL also needs migrations, scoped permissions and connection limits. |
+| Rank up to ten filtered candidates | Limits model input and keeps dish selection grounded in real results. | A suitable option may fall outside the shortlist. More complex requests still need the general tool loop. |
+| Store complete order snapshots | Receipts retain the approved quantities, prices and address even after the cart changes. | Snapshots duplicate data and require a retention policy for personal details in a production service. |
+| Derive delivery stage from elapsed time | The simulator can resume after a serverless function ends without a background worker. | Tracking is simulated. The browser must reconnect after a stream closes. |
+
 ## Key Architectural Decisions
 
 ### 1. Single Shared FastMCP Tool Registry
