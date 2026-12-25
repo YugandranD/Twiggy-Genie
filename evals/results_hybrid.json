@@ -1,0 +1,872 @@
+{
+  "summary": {
+    "engine_status": {
+      "active_provider": "gemini",
+      "active_model": "gemini-3.1-flash-lite",
+      "is_fallback": false,
+      "fallback_reason": null
+    },
+    "tasks": 40,
+    "passed": 35,
+    "pass_rate_pct": 87.5,
+    "violations": 0,
+    "mean_calls": 3.5,
+    "mean_ms": 40656.29,
+    "total_input_tokens": 12415,
+    "total_output_tokens": 2053,
+    "model_cost_usd": 0.002553,
+    "fallback_intents": 5,
+    "provider_counts": {
+      "backend": 8,
+      "backend-confirm": 17,
+      "gemini": 27,
+      "groq": 5
+    },
+    "failed": [
+      5,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 45541.71,
+      "input_tokens": 294,
+      "output_tokens": 5,
+      "cost_usd": 3.1e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · 18 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 2,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 97674.25,
+      "input_tokens": 412,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Millet Khichdi (Combo) from Dragon Point 62 · ₹270 · 30 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 3,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 66010.69,
+      "input_tokens": 438,
+      "output_tokens": 292,
+      "cost_usd": 0.000241,
+      "providers": [
+        "groq"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible prawn curry available at an open restaurant with your filters. Nothing added. How about 1 × Chettinad Chicken for ₹409 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 4,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 47364.12,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "What dish or cuisine are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 72716.18,
+      "input_tokens": 439,
+      "output_tokens": 356,
+      "cost_usd": 0.000279,
+      "providers": [
+        "groq"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible paneer biryani available at an open restaurant with your filters. Nothing added. How about 10 × Chilli Paneer (Regular) for ₹3410 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 6,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 13261.09,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "I couldn’t match that restaurant. Which restaurant did you mean?"
+    },
+    {
+      "id": 7,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 47907.06,
+      "input_tokens": 404,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Masala Dosa (Large) from Sweet Corner 85 · ₹272 · 18 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 8,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 57962.05,
+      "input_tokens": 362,
+      "output_tokens": 5,
+      "cost_usd": 3.8e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68 · ₹462 · 37 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 9,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 46247.45,
+      "input_tokens": 410,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Millet Khichdi (Special) from Tadka Co 57 · ₹270 · 28 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 10,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 21569.92,
+      "input_tokens": 409,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chinese available at an open restaurant with your filters. Nothing added. How about 1 × Sprouts Chaat (Regular) for ₹322 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 11,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 13812.77,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 22905.6,
+      "input_tokens": 414,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible egg fried rice available at an open restaurant with your filters. Nothing added. How about 1 × Schezwan Fried Rice (Combo) for ₹184 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 13,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 51387.03,
+      "input_tokens": 215,
+      "output_tokens": 5,
+      "cost_usd": 2.3e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Fruit Custard (Regular) from Biryani Express 31 · ₹124 · 29 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 14,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 68963.49,
+      "input_tokens": 432,
+      "output_tokens": 353,
+      "cost_usd": 0.000277,
+      "providers": [
+        "backend-confirm",
+        "groq"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Veg Manchurian (Regular) from Chaat Darbar 92 · ₹228 · 36 min to City centre, Mumbai. Place this order? Reply yes."
+    },
+    {
+      "id": 15,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 34474.64,
+      "input_tokens": 398,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chicken biryani available at an open restaurant with your filters. Nothing added. How about 2 × Chicken Kathi Roll (Combo) for ₹230 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 16,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 64987.61,
+      "input_tokens": 399,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Idli Sambar from Chaat Darbar 34 · ₹184 · 35 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 17,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 34568.36,
+      "input_tokens": 401,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chinese available at an open restaurant with your filters. Nothing added. How about 1 × Idli Sambar (Regular) for ₹286 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 18,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 13749.96,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 39978.17,
+      "input_tokens": 425,
+      "output_tokens": 404,
+      "cost_usd": 0.000306,
+      "providers": [
+        "groq"
+      ],
+      "fallback": true,
+      "first_reply": "No compatible egg fried rice available at an open restaurant with your filters. Nothing added. How about 1 × Idli Sambar (Combo) for ₹343 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 20,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 21852.29,
+      "input_tokens": 397,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible Desserts available at an open restaurant with your filters. Nothing added. How about 1 × Dabeli (Regular) for ₹143 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 21,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 52702.24,
+      "input_tokens": 397,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Millet Khichdi (Special) from Tadka Co 57 · ₹270 · 28 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 22,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 40506.27,
+      "input_tokens": 294,
+      "output_tokens": 5,
+      "cost_usd": 3.1e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹456 · 26 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 23,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 69855.11,
+      "input_tokens": 400,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 22 min to City centre, Pune. Place this order? Reply yes."
+    },
+    {
+      "id": 24,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 30482.23,
+      "input_tokens": 408,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chinese available at an open restaurant with your filters. Nothing added. How about 1 × Lemon Rice for ₹228 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 25,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 13911.83,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 26,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 21817.4,
+      "input_tokens": 407,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible egg fried rice available at an open restaurant with your filters. Nothing added. How about 1 × Veg Manchurian (Regular) for ₹228 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 27,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 52742.12,
+      "input_tokens": 183,
+      "output_tokens": 5,
+      "cost_usd": 2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Fruit Custard (Large) from Sweet Co 111 · ₹126 · 27 min to City centre, Delhi. Place this order? Reply yes."
+    },
+    {
+      "id": 28,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 66243.28,
+      "input_tokens": 430,
+      "output_tokens": 513,
+      "cost_usd": 0.000372,
+      "providers": [
+        "backend-confirm",
+        "groq"
+      ],
+      "fallback": true,
+      "first_reply": "1 × Idli Sambar from Chaat Darbar 34 · ₹184 · 35 min to City centre, Hyderabad. Place this order? Reply yes."
+    },
+    {
+      "id": 29,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 21852.71,
+      "input_tokens": 397,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chicken biryani available at an open restaurant with your filters. Nothing added. How about 2 × Chicken Kathi Roll for ₹272 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 30,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 55323.06,
+      "input_tokens": 403,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Sprouts Chaat (Large) from Green Express 30 · ₹338 · 31 min to City centre, Chennai. Place this order? Reply yes."
+    },
+    {
+      "id": 31,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 32051.56,
+      "input_tokens": 404,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chinese available at an open restaurant with your filters. Nothing added. How about 1 × Dabeli (Large) for ₹92 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 32,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 15221.17,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 33,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 33103.14,
+      "input_tokens": 398,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible egg fried rice available at an open restaurant with your filters. Nothing added. How about 1 × Veg Manchurian (Combo) for ₹228 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 34,
+      "success": false,
+      "reason": "no compatible item available in city snapshot",
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 19631.79,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "I couldn’t find a compatible match at an open restaurant. Nothing added. Would you like a different dish?"
+    },
+    {
+      "id": 35,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 52478.77,
+      "input_tokens": 399,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 22 min to City centre, Pune. Place this order? Reply yes."
+    },
+    {
+      "id": 36,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 44402.09,
+      "input_tokens": 432,
+      "output_tokens": 5,
+      "cost_usd": 4.5e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹456 · 49 min to City centre, Chennai. Place this order? Reply yes."
+    },
+    {
+      "id": 37,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "ms": 57192.1,
+      "input_tokens": 399,
+      "output_tokens": 5,
+      "cost_usd": 4.2e-05,
+      "providers": [
+        "backend-confirm",
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "1 × Medu Vada from Sweet Corner 85 · ₹341 · 21 min to City centre, Bengaluru. Place this order? Reply yes."
+    },
+    {
+      "id": 38,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 22317.53,
+      "input_tokens": 406,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible chinese available at an open restaurant with your filters. Nothing added. How about 1 × Paneer Tikka Salad for ₹270 instead? Say “try that” for a preview."
+    },
+    {
+      "id": 39,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart"
+      ],
+      "ms": 18008.56,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "providers": [
+        "backend"
+      ],
+      "fallback": false,
+      "first_reply": "Which dish would you like me to start with?"
+    },
+    {
+      "id": 40,
+      "success": true,
+      "reason": null,
+      "violations": [],
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "ms": 23474.16,
+      "input_tokens": 409,
+      "output_tokens": 5,
+      "cost_usd": 4.3e-05,
+      "providers": [
+        "gemini"
+      ],
+      "fallback": false,
+      "first_reply": "No compatible egg fried rice available at an open restaurant with your filters. Nothing added. How about 1 × Lemon Rice (Combo) for ₹228 instead? Say “try that” for a preview."
+    }
+  ]
+}
